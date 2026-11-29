@@ -1,14 +1,14 @@
 import { StaticImageData } from 'next/image';
-import csg from '../public/images/csg.png'
-import notesApp from '../public/images/notes-app.png'
-import nppSqf from '../public/images/npp-sqf.png'
-import knockout from '../public/images/knockout.png'
-import reforger from '../public/images/reforger.png'
-import portfolio from '../public/images/portfolio.png'
-import dayz from '../public/images/dayz.png'
-import baro from '../public/images/baro.png'
-import whenbaro from '../public/images/whenbaro.png'
-import wgia from '../public/images/wgia.png'
+import csg from '../public/images/csg.webp'
+import notesApp from '../public/images/notes-app.webp'
+import nppSqf from '../public/images/npp-sqf.webp'
+import knockout from '../public/images/knockout.webp'
+import reforger from '../public/images/reforger.webp'
+import portfolio from '../public/images/portfolio.webp'
+import dayz from '../public/images/dayz.webp'
+import baro from '../public/images/baro.webp'
+import whenbaro from '../public/images/whenbaro.webp'
+import wgia from '../public/images/wgia.webp'
 
 export interface Project
 {
