@@ -6,9 +6,9 @@ import knockout from '../public/images/knockout.png'
 import reforger from '../public/images/reforger.png'
 import portfolio from '../public/images/portfolio.png'
 import dayz from '../public/images/dayz.png'
-import bundler from '../public/images/bundler.png'
 import baro from '../public/images/baro.png'
 import whenbaro from '../public/images/whenbaro.png'
+import wgia from '../public/images/wgia.png'
 
 export interface Project
 {
@@ -63,13 +63,6 @@ export const projects: Project[] = [
     image: dayz
   },
   {
-    name: 'Bundle ARMA Commands',
-    description: 'Small Web Scraper to help find new ARMA scripting commands from various Wikis.',
-    url: 'https://github.com/JohnAllis0n/BundleARMACommands',
-    image: bundler
-  }
-  ,
-  {
     name: `Baro Ki'teer Shopping List`,
     description: `A simple shopping list for Baro Ki'teer, the Void Trader in Warframe.`,
     url: 'https://voidtrader.observer',
@@ -80,5 +73,12 @@ export const projects: Project[] = [
     description: 'A KIM inspired Windows 95 style messenger app for when Baro Ki\'teer is in town.',
     url: 'https://whenbaro.jallison.co.uk',
     image: whenbaro
+  }
+  ,
+  {
+    name: 'Worst Girl Generator',
+    description: 'Inspired by Slayyyter\'s Worst Girl Generator, this is a simple web app that generates a random worst girl for you.',
+    url: 'https://wgia.jallison.co.uk',
+    image: wgia
   }
 ]

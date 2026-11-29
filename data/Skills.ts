@@ -30,10 +30,6 @@ export const programmingLanguages: Skills[] = [
     proficiency: 6,
   },
   {
-    name: 'C++',
-    proficiency: 3,
-  },
-  {
     name: 'HTML',
     proficiency: 9,
   },
@@ -51,10 +47,6 @@ export const javascriptFrameworks: Skills[] = [
   {
     name: 'React',
     proficiency: 6,
-  },
-  {
-    name: 'Angular',
-    proficiency: 3,
   },
   {
     name: 'Bootstrap',

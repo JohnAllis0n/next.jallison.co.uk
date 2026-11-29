@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const Home = () => {
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center p-24 overflow-hidden">
+    <section className="flex min-h-screen flex-col items-center justify-center px-4 py-16 sm:px-16 md:p-24 overflow-hidden">
       <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl pb-3">
         {"<John Allison/>"}
       </h1>

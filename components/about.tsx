@@ -22,12 +22,12 @@ export const About = () => {
   return (
     <section
       id="about"
-      className="flex min-h-fit flex-col items-center p-24 overflow-hidden"
+      className="flex min-h-fit flex-col items-center px-4 py-16 sm:px-16 md:p-24 overflow-hidden"
     >
       <h2 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl pb-3">
         &lt;About&#47;&gt;
       </h2>
-      <Card className="max-w-1/2">
+      <Card className="w-full max-w-2xl">
         <CardHeader>
           <CardTitle>Hi, I&apos;m John.</CardTitle>
           <CardDescription>
@@ -54,26 +54,20 @@ export const About = () => {
           technologies, such as:
         </CardContent>
         <CardContent>
-          <div className="flex flex-row">
-            <div>
+          <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
+            <div className="flex flex-col items-start gap-1">
               {programmingLanguages.map((language) => (
-                <Badge className="mr-1" key={`pl-${language.name}`}>
-                  {language.name}
-                </Badge>
+                <Badge key={`pl-${language.name}`}>{language.name}</Badge>
               ))}
             </div>
-            <div>
+            <div className="flex flex-col items-start gap-1">
               {javascriptFrameworks.map((language) => (
-                <Badge className="mr-1" key={`js-${language.name}`}>
-                  {language.name}
-                </Badge>
+                <Badge key={`js-${language.name}`}>{language.name}</Badge>
               ))}
             </div>
-            <div>
+            <div className="flex flex-col items-start gap-1">
               {devops.map((devops) => (
-                <Badge className="mr-1" key={`do-${devops.name}`}>
-                  {devops.name}
-                </Badge>
+                <Badge key={`do-${devops.name}`}>{devops.name}</Badge>
               ))}
             </div>
           </div>

@@ -51,17 +51,17 @@ export const Projects = () => {
   return (
     <section
       id="projects"
-      className="flex min-h-fit flex-col items-center p-24 overflow-hidden"
+      className="flex min-h-fit flex-col items-center px-4 py-16 sm:px-16 md:p-24 overflow-hidden"
     >
       <h2 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl pb-3">
         &lt;Projects&#47;&gt;
       </h2>
-      <p className="scroll-m-20 text-2xl font-semibold tracking-tight pb-3">
+      <p className="scroll-m-20 text-center text-xl sm:text-2xl font-semibold tracking-tight pb-3">
         Here are some of my personal projects.
       </p>
       <div className="w-full flex justify-center">
         <Carousel
-          className="w-full max-w-xl"
+          className="w-full max-w-2xl"
           opts={{
             align: "center",
             loop: true,
@@ -70,7 +70,7 @@ export const Projects = () => {
           <CarouselContent>
             {shuffledProjects.map((project) => (
               <CarouselItem key={project.url}>
-                <Card key={project.url}>
+                <Card key={project.url} className="h-full ring-inset">
                   <CardHeader>
                     <CardTitle>
                       <Link
@@ -88,18 +88,18 @@ export const Projects = () => {
                     </CardTitle>
                     <CardDescription>{project.description}</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <Image
-                      src={project.image}
-                      alt={project.name}
-                      sizes="100vw"
-                      style={{
-                        width: "100%",
-                        height: "auto",
-                      }}
-                      placeholder="blur"
-                      priority={true}
-                    />
+                  <CardContent className="flex flex-1 items-center">
+                    <div className="relative aspect-16/10 w-full overflow-hidden rounded-md bg-muted">
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        sizes="(min-width: 768px) 672px, 100vw"
+                        className="object-contain"
+                        placeholder="blur"
+                        priority={true}
+                      />
+                    </div>
                   </CardContent>
                   <CardFooter className="items-center flex flex-col">
                     <Link
@@ -118,8 +118,8 @@ export const Projects = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="hidden sm:inline-flex" />
+          <CarouselNext className="hidden sm:inline-flex" />
         </Carousel>
       </div>
     </section>

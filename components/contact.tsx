@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -94,7 +95,7 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="flex min-h-fit flex-col items-center p-24 overflow-hidden"
+      className="flex min-h-fit flex-col items-center px-4 py-16 sm:px-16 md:p-24 overflow-hidden"
     >
       <h2 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl pb-3">
         &lt;Contact&#47;&gt;
@@ -102,81 +103,86 @@ export const Contact = () => {
       <Toaster />
       <Form {...form}>
         <form
+          className="w-full max-w-2xl"
           onSubmit={form.handleSubmit(onSubmit)}
           onChange={() => setIsFormDirty(true)}
         >
-          <div className="flex flex-row">
-            <div className="m-2.5">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <div className="m-2.5">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input type="email" autoComplete="email" placeholder="Email" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-          </div>
-          <div className="m-2.5">
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Message</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Message" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+          <Card>
+            <CardContent className="flex flex-col gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <div>
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input type="email" autoComplete="email" placeholder="Email" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+              <div>
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Message</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Message" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              {isFormDirty && (
+                <div className="flex justify-center h-15">
+                  <Turnstile
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
+                    onVerify={() => setTurnstileVerified(true)}
+                    onError={() => setTurnstileVerified(false)}
+                    onExpire={() => setTurnstileVerified(false)}
+                    theme={"dark"}
+                  />
+                </div>
               )}
-            />
-          </div>
-          {isFormDirty && (
-            <div className="flex justify-center m-2.5 h-15">
-              <Turnstile
-                siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
-                onVerify={() => setTurnstileVerified(true)}
-                onError={() => setTurnstileVerified(false)}
-                onExpire={() => setTurnstileVerified(false)}
-                theme={"dark"}
-              />
-            </div>
-          )}
-          <div className="flex justify-center m-2.5">
-            <Button
-              type="submit"
-              className="cursor-pointer"
-              disabled={form.formState.isSubmitting}
-            >
-              {form.formState.isSubmitting ? (
-                <Spinner className="mr-3" />
-              ) : (
-                <Send className="mr-3" />
-              )}
-              Submit
-            </Button>
-          </div>
+            </CardContent>
+            <CardFooter className="flex flex-col items-center">
+              <Button
+                type="submit"
+                className="cursor-pointer"
+                disabled={form.formState.isSubmitting}
+              >
+                {form.formState.isSubmitting ? (
+                  <Spinner className="mr-3" />
+                ) : (
+                  <Send className="mr-3" />
+                )}
+                Submit
+              </Button>
+            </CardFooter>
+          </Card>
         </form>
       </Form>
     </section>
