@@ -9,6 +9,7 @@ import dayz from '../public/images/dayz.webp'
 import baro from '../public/images/baro.webp'
 import whenbaro from '../public/images/whenbaro.webp'
 import wgia from '../public/images/wgia.webp'
+import randomiser from '../public/images/randomiser.webp'
 
 export interface Project
 {
@@ -73,12 +74,17 @@ export const projects: Project[] = [
     description: 'A KIM inspired Windows 95 style messenger app for when Baro Ki\'teer is in town.',
     url: 'https://whenbaro.jallison.co.uk',
     image: whenbaro
-  }
-  ,
+  },
   {
     name: 'Worst Girl Generator',
     description: 'Inspired by Slayyyter\'s Worst Girl Generator, this is a simple web app that generates a random worst girl for you.',
     url: 'https://wgia.jallison.co.uk',
     image: wgia
+  },
+  {
+    name: 'Spotify Playlist Name Randomiser',
+    description: 'Randomizes the name of your Spotify playlists on a schedule.',
+    url: 'https://randomiser.jallison.co.uk',
+    image: randomiser
   }
 ]
