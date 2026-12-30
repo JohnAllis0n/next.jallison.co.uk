@@ -8,7 +8,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swa
 
 export const metadata: Metadata = {
   title: "John Allison's Portfolio",
-  description: "MEng (Hons). MBCS. Software Developer.",
+  description: "MEng (Hons). MBCS. Software Engineer.",
 };
 
 export const dynamic = "force-static";

@@ -10,7 +10,7 @@ export const Home = () => {
       <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl pb-3">
         {"<John Allison/>"}
       </h1>
-      <p className="text-sm text-muted-foreground">Full Stack Developer.</p>
+      <p className="text-sm text-muted-foreground">Full Stack Software Engineer.</p>
       <div className="flex flex-row pt-10">
         {socialData.map((sd) => {
           return (

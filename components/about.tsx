@@ -31,11 +31,11 @@ export const About = () => {
         <CardHeader>
           <CardTitle>Hi, I&apos;m John.</CardTitle>
           <CardDescription>
-            MEng (Hons). MBCS. Software Developer.
+            MEng (Hons). MBCS. Software Engineer.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          I&apos;m currently a Mid-Level Full Stack Developer at&nbsp;
+          I&apos;m currently a Mid-Level Full Stack Engineer at&nbsp;
           <Link
             href="https://comply.com"
             target="_blank"
