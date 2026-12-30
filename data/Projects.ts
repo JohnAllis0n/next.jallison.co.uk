@@ -84,7 +84,7 @@ export const projects: Project[] = [
   {
     name: 'Spotify Playlist Name Randomiser',
     description: 'Randomizes the name of your Spotify playlists on a schedule.',
-    url: 'https://randomiser.jallison.co.uk',
+    url: 'https://randomizer.jallison.co.uk',
     image: randomiser
   }
 ]
