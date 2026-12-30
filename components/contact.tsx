@@ -1,19 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster } from "@/components/ui/sonner";
@@ -101,90 +94,93 @@ export const Contact = () => {
         &lt;Contact&#47;&gt;
       </h2>
       <Toaster />
-      <Form {...form}>
-        <form
-          className="w-full max-w-2xl"
-          onSubmit={form.handleSubmit(onSubmit)}
-          onChange={() => setIsFormDirty(true)}
-        >
-          <Card>
-            <CardContent className="flex flex-col gap-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Name" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+      <form
+        className="w-full max-w-2xl"
+        onSubmit={form.handleSubmit(onSubmit)}
+        onChange={() => setIsFormDirty(true)}
+      >
+        <Card>
+          <CardContent className="flex flex-col gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Controller
+                control={form.control}
+                name="name"
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="contact-name">Name</FieldLabel>
+                    <Input
+                      {...field}
+                      id="contact-name"
+                      placeholder="Name"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  </Field>
+                )}
+              />
+              <Controller
+                control={form.control}
+                name="email"
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="contact-email">Email</FieldLabel>
+                    <Input
+                      {...field}
+                      id="contact-email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="Email"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  </Field>
+                )}
+              />
+            </div>
+            <Controller
+              control={form.control}
+              name="message"
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="contact-message">Message</FieldLabel>
+                  <Textarea
+                    {...field}
+                    id="contact-message"
+                    placeholder="Message"
+                    aria-invalid={fieldState.invalid}
                   />
-                </div>
-                <div>
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input type="email" autoComplete="email" placeholder="Email" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </div>
-              <div>
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Message</FormLabel>
-                      <FormControl>
-                        <Textarea placeholder="Message" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
+            {isFormDirty && (
+              <div className="flex justify-center h-15">
+                <Turnstile
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
+                  onVerify={() => setTurnstileVerified(true)}
+                  onError={() => setTurnstileVerified(false)}
+                  onExpire={() => setTurnstileVerified(false)}
+                  theme={"dark"}
                 />
               </div>
-              {isFormDirty && (
-                <div className="flex justify-center h-15">
-                  <Turnstile
-                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
-                    onVerify={() => setTurnstileVerified(true)}
-                    onError={() => setTurnstileVerified(false)}
-                    onExpire={() => setTurnstileVerified(false)}
-                    theme={"dark"}
-                  />
-                </div>
+            )}
+          </CardContent>
+          <CardFooter className="flex flex-col items-center">
+            <Button
+              type="submit"
+              className="cursor-pointer"
+              disabled={form.formState.isSubmitting}
+            >
+              {form.formState.isSubmitting ? (
+                <Spinner className="mr-3" />
+              ) : (
+                <Send className="mr-3" />
               )}
-            </CardContent>
-            <CardFooter className="flex flex-col items-center">
-              <Button
-                type="submit"
-                className="cursor-pointer"
-                disabled={form.formState.isSubmitting}
-              >
-                {form.formState.isSubmitting ? (
-                  <Spinner className="mr-3" />
-                ) : (
-                  <Send className="mr-3" />
-                )}
-                Submit
-              </Button>
-            </CardFooter>
-          </Card>
-        </form>
-      </Form>
+              Submit
+            </Button>
+          </CardFooter>
+        </Card>
+      </form>
     </section>
   );
 };
